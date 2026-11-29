@@ -1,0 +1,56 @@
+{
+  "system": "tracker",
+  "enabled": false,
+  "mode": "push",
+  "inbound_auth": {
+    "type": "api_key_header",
+    "header_name": "X-Tracker-API-Key",
+    "secret_env": "TRACKER_API_KEY",
+    "signature_header": "X-Tracker-Signature",
+    "signature_secret_env": "TRACKER_HMAC_SECRET",
+    "ip_allowlist": []
+  },
+  "mapping": {
+    "records_path": "data.points",
+    "fields": {
+      "device_id": {
+        "path": "imei",
+        "required": true
+      },
+      "recorded_at": {
+        "path": "timestamp",
+        "transform": "datetime",
+        "format": "iso",
+        "timezone": "Asia/Dubai",
+        "required": true
+      },
+      "latitude": {
+        "path": "coords.lat",
+        "transform": "to_decimal",
+        "required": true
+      },
+      "longitude": {
+        "path": "coords.lng",
+        "transform": "to_decimal",
+        "required": true
+      },
+      "speed_kmh": {
+        "path": "speed",
+        "transform": "to_decimal"
+      },
+      "ignition_on": {
+        "path": "attributes.ignition",
+        "transform": "to_bool",
+        "true_values": [true, "1", "true"]
+      },
+      "engine_status": {
+        "path": "status",
+        "default": "running"
+      },
+      "movement_status": {
+        "path": "motion",
+        "default": "moving"
+      }
+    }
+  }
+}

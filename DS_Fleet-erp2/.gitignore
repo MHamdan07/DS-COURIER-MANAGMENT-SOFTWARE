@@ -1,0 +1,98 @@
+# =============================================================================
+# Momentum Logistics ERP 2.0 — .gitignore
+# Excludes non-application artifacts, secrets, documentation, dumps, and build caches.
+# =============================================================================
+
+# ── Secrets & Credentials ──────────────────────────────────────────────────
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+*.pem
+*.key
+*.cert
+*.crt
+*.pfx
+*.p12
+*.secret.md
+/secrets/
+credentials.json
+client_secret*.json
+
+# ── Documentation & Reports (Keep only README.md) ──────────────────────────
+docs/
+backend/docs/
+TESTING_GUIDE.md
+*.report.md
+*.audit.md
+
+# ── Backups, SQL Dumps, and Data Exports ───────────────────────────────────
+backups/
+backend/backups/
+*.dump
+*.sql
+*.backup
+*.csv
+
+# ── Scratch Files, Logs, and Temp ──────────────────────────────────────────
+scratch/
+backend/scratch/
+scratch*
+*.log
+logs/
+backend/logs/
+tmp/
+temp/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ── Test Outputs & Coverage (Keep test sources under tests/) ───────────────
+.pytest_cache/
+backend/.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage/
+playwright-report/
+test-results/
+junit*.xml
+screenshots/
+videos/
+
+# ── Build Outputs & Dependencies ───────────────────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+build/
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+staticfiles/
+media/
+.vercel/
+
+# ── Editor & Operating System ──────────────────────────────────────────────
+.idea/
+.DS_Store
+Thumbs.db
+ehthumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.bak
+docs/fix_batch_*.md
+ocr_lab/
+
+config.bat

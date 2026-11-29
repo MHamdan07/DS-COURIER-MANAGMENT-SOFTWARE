@@ -1,0 +1,18 @@
+{
+  "default_branch": "main",
+  "branches": [
+    "erp2",
+    "main",
+    "origin"
+  ],
+  "parent": {
+    "erp2": "main",
+    "main": null,
+    "origin": "main"
+  },
+  "order": [
+    "main",
+    "erp2",
+    "origin"
+  ]
+}

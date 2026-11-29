@@ -1,0 +1,23 @@
+{
+  "Rules": [
+    {
+      "ID": "MomentumCourierBackupRetention",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "courier-backups/"
+      },
+      "Transitions": [
+        {
+          "Days": 7,
+          "StorageClass": "GLACIER"
+        }
+      ],
+      "Expiration": {
+        "Days": 30
+      },
+      "NoncurrentVersionExpiration": {
+        "NoncurrentDays": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "system": "oracle",
+  "enabled": false,
+  "mode": "bridge",
+  "inbound_auth": {
+    "type": "api_key_header",
+    "header_name": "X-Oracle-Bridge-Key",
+    "secret_env": "ORACLE_BRIDGE_KEY"
+  },
+  "outbound_auth": {
+    "type": "oauth2_client_credentials",
+    "token_url": "https://identity.oraclecloud.com/oauth2/v1/token",
+    "client_id_env": "ORACLE_CLIENT_ID",
+    "client_secret_env": "ORACLE_CLIENT_SECRET"
+  },
+  "push_url": "https://oracle-erp.example.com/fscmRestApi/resources/11.13.18.05/standardJournalEntries",
+  "push_interval_minutes": 15,
+  "template": {
+    "template": "{\"BatchName\": \"{{posting_no}}\", \"AccountingDate\": \"{{posting_date}}\", \"Lines\": [{{#lines}}{\"LineNumber\": {{line_number}}, \"Account\": \"{{gl_account_code}}\", \"Debit\": {{debit_amount}}, \"Credit\": {{credit_amount}}, \"CostCenter\": \"{{cost_centre_code}}\"}{{/lines}}]}",
+    "response_mapping": {
+      "success_path": "status",
+      "success_value": "SUCCESS",
+      "batch_ref_path": "batch_id",
+      "error_path": "error.message"
+    }
+  }
+}

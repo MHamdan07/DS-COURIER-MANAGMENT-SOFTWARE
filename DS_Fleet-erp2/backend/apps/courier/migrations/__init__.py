@@ -1,0 +1,1 @@
+# apps.courier.migrations package

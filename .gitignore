@@ -1,0 +1,7 @@
+
+backend/.venv/
+**/.env.local
+**/node_modules/
+**/dist/
+**/__pycache__/
+config.bat

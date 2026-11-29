@@ -1,0 +1,1 @@
+# apps.merchants.migrations package

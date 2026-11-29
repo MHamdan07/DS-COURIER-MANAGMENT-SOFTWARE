@@ -1,0 +1,38 @@
+{
+  "system": "fuel",
+  "enabled": false,
+  "mode": "push",
+  "inbound_auth": {
+    "type": "api_key_header",
+    "header_name": "X-Fuel-API-Key",
+    "secret_env": "FUEL_API_KEY"
+  },
+  "mapping": {
+    "records_path": "readings",
+    "fields": {
+      "vehicle_id": {
+        "path": "vehicle_uuid",
+        "required": true
+      },
+      "reading_type": {
+        "path": "type",
+        "required": true
+      },
+      "recorded_at": {
+        "path": "reading_time",
+        "transform": "datetime",
+        "format": "epoch_s",
+        "required": true
+      },
+      "litres": {
+        "path": "volume_litres",
+        "transform": "to_decimal",
+        "required": true
+      },
+      "battery_level_pct": {
+        "path": "battery",
+        "transform": "to_int"
+      }
+    }
+  }
+}
