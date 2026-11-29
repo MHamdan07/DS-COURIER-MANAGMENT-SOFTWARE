@@ -1,0 +1,27 @@
+# Backend .gitignore
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+staticfiles/
+media/
+backups/
+docs/
+*.dump
+*.sql
+*.backup
+*.csv
+*.log
+logs/
+tmp/
+temp/

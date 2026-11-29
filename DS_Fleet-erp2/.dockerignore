@@ -1,0 +1,33 @@
+# Version control
+.git
+.gitignore
+
+# Environment & secrets
+.env*
+!.env.example
+
+# Node dependencies & local builds
+node_modules/
+dist/
+
+# Python virtual environment & backend
+backend/.venv/
+backend/staticfiles/
+backend/__pycache__/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Backups, dumps, and CSV files
+backups/
+*.dump
+*.sql
+*.csv
+
+# Documentation and tests
+docs/
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
